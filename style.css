@@ -1,0 +1,39 @@
+/* The app's own wall: warm plaster, ink, and the emerald of its glazed tiles. No outside requests. */
+@font-face { font-family: "Markazi"; src: url("fonts/MarkaziText-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Markazi"; src: url("fonts/MarkaziText-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Reem Kufi"; src: url("fonts/ReemKufi-SemiBold.ttf"); font-weight: 600; }
+:root {
+  --plaster: #f4ecdf; --plaster-deep: #e9dcc7; --ink: #1d1812; --text: #2a231b; --muted: #6e5d48;
+  --emerald: #0f5f45; --rule: #d8c7ab;
+}
+* { box-sizing: border-box; }
+html { background: var(--plaster); }
+body {
+  margin: 0; color: var(--text); font: 400 1.3rem/1.55 "Markazi", Georgia, serif;
+  background:
+    radial-gradient(120% 60% at 30% 0%, #fbf6ee 0%, transparent 60%),
+    linear-gradient(180deg, var(--plaster) 0%, var(--plaster-deep) 100%) fixed;
+  min-height: 100vh;
+}
+::selection { background: #cfe5d8; color: var(--ink); }
+main { max-width: 38rem; margin: 0 auto; padding: 3.2rem 1.4rem 4rem; }
+header { border-bottom: 2px solid var(--rule); padding-bottom: 1.1rem; margin-bottom: 1.6rem; }
+.app { font: 600 1rem/1 "Markazi", serif; color: var(--emerald); letter-spacing: 0.02em; margin: 0 0 0.6rem; }
+h1 { font: 600 2.6rem/1.1 "Reem Kufi", "Markazi", serif; color: var(--ink); margin: 0; }
+h2 { font: 600 1.55rem/1.25 "Markazi", serif; color: var(--ink); margin: 2.1rem 0 0.5rem; }
+p, li { margin: 0 0 0.7rem; }
+ul { padding-inline-start: 1.2rem; margin: 0 0 0.6rem; }
+li::marker { color: var(--emerald); }
+a { color: var(--emerald); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 2px solid var(--emerald); outline-offset: 3px; border-radius: 2px; }
+.lead { font-size: 1.45rem; color: var(--ink); }
+.lang { font: 600 1.05rem "Markazi", serif; margin: 0 0 1.4rem; }
+section[lang="ar"] { margin-top: 3.4rem; padding-top: 1.6rem; border-top: 2px solid var(--rule); }
+section[lang="ar"] h1 { font-size: 2.4rem; }
+section[lang="ar"] p, section[lang="ar"] li { font-size: 1.4rem; line-height: 1.75; }
+footer { margin-top: 2.6rem; color: var(--muted); font-size: 1.05rem; }
+@media (prefers-color-scheme: dark) {
+  :root { --plaster: #2a1f16; --plaster-deep: #1d150f; --ink: #f6ecda; --text: #eadfca; --muted: #d4c4a6; --emerald: #a9d8be; --rule: #5a4632; }
+  body { background: radial-gradient(120% 60% at 30% 0%, #3a2b1e 0%, transparent 60%), linear-gradient(180deg, var(--plaster) 0%, var(--plaster-deep) 100%) fixed; }
+  ::selection { background: #3d5c4c; color: var(--ink); }
+}
